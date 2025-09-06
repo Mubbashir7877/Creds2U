@@ -1,6 +1,9 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical" android:padding="16dp"
-    android:layout_width="match_parent" android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
     android:background="#000000">
 
     <LinearLayout
@@ -10,9 +13,18 @@
             android:text="Quick key (3 letters)"
             android:textColor="#CCCCCC" android:layout_width="0dp"
             android:layout_weight="1" android:layout_height="wrap_content"/>
-        <Button android:id="@+id/btn_set_quick"
-            android:text="+"
-            android:layout_width="48dp" android:layout_height="48dp"/>
+
+        <ImageButton
+            android:id="@+id/btn_set_quick"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="8dp"
+            android:src="@drawable/plusicon"
+            android:scaleType="centerInside"
+            android:contentDescription="@string/app_name" />
+
+
     </LinearLayout>
 
     <com.pck.creds2.ui.BarcodePane

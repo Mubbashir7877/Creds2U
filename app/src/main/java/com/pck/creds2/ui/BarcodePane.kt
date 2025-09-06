@@ -188,26 +188,29 @@ class BarcodePane @JvmOverloads constructor(
     }
 
     private fun drawCode128Common(c: Canvas, codeSeq: List<Int>) {
-        if (codeSeq.isEmpty()) return
+        if (codeSeq.isEmpty() || width <= 0 || height <= 0) return
 
-        // Build the bar/space module widths list from the code values
-        val patterns = ArrayList<Int>(codeSeq.size * 6)
+        // Build module widths from code values, tolerate a missing STOP row.
+        val patterns = ArrayList<Int>(codeSeq.size * 7)
         for (code in codeSeq) {
-            if (code !in 0..106) return
-            val pat = CODE128_TABLE[code] ?: return
-            for (w in pat) patterns += w
+            val pat: IntArray? = CODE128_TABLE.getOrNull(code)
+            val row = when {
+                pat != null -> pat
+                code == 106  -> intArrayOf(2,3,3,1,1,1,2)  // STOP fallback (7 modules)
+                else         -> return                     // unknown code -> just skip drawing
+            }
+            for (w in row) patterns += w
         }
 
         val totalModules = patterns.sum()
         if (totalModules <= 0) return
 
-        // Quiet zone = 10 modules each side (spec recommendation)
         val quietModules = 10
         val modulePx = max(2f, (width.toFloat() / (totalModules + quietModules * 2)))
         val quietPx = quietModules * modulePx
 
         val contentWidth = totalModules * modulePx
-        val left = max(quietPx, (width - contentWidth) / 2f) // center while keeping >= quiet
+        val left = max(quietPx, (width - contentWidth) / 2f)
         val h = max(120f, height * 0.8f)
         val top = (height - h) / 2f
 
@@ -215,17 +218,14 @@ class BarcodePane @JvmOverloads constructor(
         var drawBar = true
         for (w in patterns) {
             val wpx = w * modulePx
-            if (drawBar) {
-                c.drawRect(x, top, x + wpx, top + h, paintBar)
-            }
+            if (drawBar) c.drawRect(x, top, x + wpx, top + h, paintBar)
             x += wpx
             drawBar = !drawBar
         }
     }
 
 
-    // Code128 patterns: each entry is 6 integers (module widths) totaling 11, except STOP (index 106) totals 13.
-    // Table based on ISO/IEC 15417 (common public mappings).
+
     private val CODE128_TABLE: Array<IntArray> by lazy {
         arrayOf(
             intArrayOf(2,1,2,2,2,2), // 0
