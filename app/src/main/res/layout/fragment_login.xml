@@ -1,0 +1,33 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#000000">
+    <LinearLayout
+        android:orientation="vertical" android:padding="16dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+
+        <!-- ID -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+            <TextView android:text="ID (7 digits)" android:textColor="#CCCCCC"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/>
+            <Button android:id="@+id/btn_set_id" android:text="+" android:layout_width="48dp" android:layout_height="48dp"/>
+        </LinearLayout>
+        <com.pck.creds2.ui.BarcodePane
+            android:id="@+id/barcode_id"
+            android:layout_width="match_parent" android:layout_height="180dp"
+            android:layout_marginTop="12dp"/>
+
+        <!-- Password -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:gravity="center_vertical">
+            <TextView android:text="Password (≥12)" android:textColor="#CCCCCC"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/>
+            <Button android:id="@+id/btn_set_pw" android:text="+" android:layout_width="48dp" android:layout_height="48dp"/>
+        </LinearLayout>
+        <com.pck.creds2.ui.BarcodePane
+            android:id="@+id/barcode_pw"
+            android:layout_width="match_parent" android:layout_height="180dp"
+            android:layout_marginTop="12dp"/>
+
+    </LinearLayout>
+</ScrollView>
