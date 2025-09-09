@@ -47,7 +47,8 @@ class BarcodePane @JvmOverloads constructor(
 
         when (data!!.type) {
             Type.CODE39      -> drawCode39(c, payload)
-            Type.CODE128_ID  -> drawCode128Id(c, payload)
+            // CHANGED: render ID as Code 39 (digits-only), using the same Code 39 method as your 3-key page
+            Type.CODE128_ID  -> drawCode39Id(c, payload)
             Type.CODE128_PW  -> drawCode128Pw(c, payload)
         }
     }
@@ -104,6 +105,13 @@ class BarcodePane @JvmOverloads constructor(
         }
     }
 
+    // NEW: ID-specific wrapper that reuses the working Code 39 renderer
+    private fun drawCode39Id(c: Canvas, id: String) {
+        if (!id.matches(Regex("^\\d{7}$"))) return
+        // Digits 0–9 are valid in Code 39, so render directly via drawCode39()
+        drawCode39(c, id)
+    }
+
     // Canonical Code39 pattern table
     private val CODE39_PATTERNS: Map<Char, String> by lazy {
         mapOf(
@@ -129,6 +137,7 @@ class BarcodePane @JvmOverloads constructor(
     // ---------------------------
 // --- In com.pck.creds2.ui.BarcodePane.kt ---
 
+    // NOTE: Left in place (unused now for ID), so you can switch back to Code 128 for ID later if desired.
     private fun drawCode128Id(c: Canvas, id: String) {
         // Exactly 7 digits required by your spec
         if (!id.matches(Regex("^\\d{7}$"))) return
@@ -223,8 +232,6 @@ class BarcodePane @JvmOverloads constructor(
             drawBar = !drawBar
         }
     }
-
-
 
     private val CODE128_TABLE: Array<IntArray> by lazy {
         arrayOf(
