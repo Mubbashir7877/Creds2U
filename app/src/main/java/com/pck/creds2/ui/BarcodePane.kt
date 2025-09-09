@@ -47,7 +47,7 @@ class BarcodePane @JvmOverloads constructor(
 
         when (data!!.type) {
             Type.CODE39      -> drawCode39(c, payload)
-            // CHANGED: render ID as Code 39 (digits-only), using the same Code 39 method as your 3-key page
+            // Route ID to Code 39 (digits-only) without touching password path
             Type.CODE128_ID  -> drawCode39Id(c, payload)
             Type.CODE128_PW  -> drawCode128Pw(c, payload)
         }
@@ -105,10 +105,9 @@ class BarcodePane @JvmOverloads constructor(
         }
     }
 
-    // NEW: ID-specific wrapper that reuses the working Code 39 renderer
+    // NEW: ID-specific wrapper that reuses Code 39; validates exactly 7 digits
     private fun drawCode39Id(c: Canvas, id: String) {
         if (!id.matches(Regex("^\\d{7}$"))) return
-        // Digits 0–9 are valid in Code 39, so render directly via drawCode39()
         drawCode39(c, id)
     }
 
@@ -133,11 +132,9 @@ class BarcodePane @JvmOverloads constructor(
     }
 
     // ---------------------------
-    // CODE 128
+    // CODE 128 (PASSWORD ONLY; UNCHANGED FROM YOUR WORKING FILE)
     // ---------------------------
-// --- In com.pck.creds2.ui.BarcodePane.kt ---
 
-    // NOTE: Left in place (unused now for ID), so you can switch back to Code 128 for ID later if desired.
     private fun drawCode128Id(c: Canvas, id: String) {
         // Exactly 7 digits required by your spec
         if (!id.matches(Regex("^\\d{7}$"))) return
